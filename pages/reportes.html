@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <title>Reportes · KamiKōbō</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/interacciones.css">
+  <link rel="stylesheet" href="../css/paginas/reportes.css">
+</head>
+<!-- Cambiar a data-rol="operador" para probar el rol Operador -->
+<body data-rol="admin">
+
+  <!-- ENCABEZADO (idéntico en todas las páginas; luego puede extraerse a un componente) -->
+  <header class="encabezado encabezado-simple">
+    <div class="contenedor">
+      <a class="boton-menu" href="#menu" aria-label="Abrir menú">☰</a>
+      <a class="logo" href="dashboard.html">KamiKōbō</a>
+      <div class="zona-usuario">
+        <a class="icono-usuario" href="#menu-usuario" aria-label="Menú de usuario"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/></svg></a>
+        <nav class="menu-usuario oculto" id="menu-usuario">
+          <a href="perfil.html">Ver perfil</a>
+          <a class="enlace-peligro" href="login.html">Cerrar sesión</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ LATERAL (se abre con :target; cierra con href="#cerrar") -->
+  <div class="fondo-oscuro oculto" id="menu">
+    <nav class="menu-lateral">
+      <div class="menu-cabecera"><span class="menu-marca">KamiKōbō<small>Navegación</small></span><a class="modal-cerrar" href="#cerrar" aria-label="Cerrar menú">✕</a></div>
+      <p class="menu-seccion">Principal</p>
+      <a class="menu-item" href="dashboard.html"><img src="../assets/icons/inicio.svg" alt="">Inicio</a>
+      <a class="menu-item" href="ventas.html"><img src="../assets/icons/venta.svg" alt="">Punto de venta</a>
+      <a class="menu-item" href="inventario.html"><img src="../assets/icons/inventario.svg" alt="">Inventario</a>
+      <a class="menu-item" href="compras.html" data-rol="admin"><img src="../assets/icons/compras.svg" alt="">Compras</a>
+      <a class="menu-item" href="devoluciones.html"><img src="../assets/icons/devoluciones.svg" alt="">Devoluciones</a>
+      <p class="menu-seccion" data-rol="admin">Administración</p>
+      <a class="menu-item" href="historial.html" data-rol="admin"><img src="../assets/icons/historial.svg" alt="">Historial y Consultas</a>
+      <a class="menu-item" href="reportes.html" data-rol="admin"><img src="../assets/icons/reportes.svg" alt="">Reportes</a>
+      <a class="menu-item" href="cierre-caja.html" data-rol="admin"><img src="../assets/icons/cierre.svg" alt="">Cierre de caja</a>
+      <a class="menu-item" href="usuarios.html" data-rol="admin"><img src="../assets/icons/usuario.svg" alt="">Usuarios y Roles</a>
+      <p class="menu-pie">KamiKōbō · Panel de administración</p>
+    </nav>
+  </div>
+
+  <main class="contenedor contenido">
+    <p class="ruta-navegacion">KamiKōbō / REPORTES</p>
+    <div class="encabezado-pagina">
+      <div>
+        <h1 class="titulo-pagina">Reportes</h1>
+        <p class="subtitulo-pagina no-imprimir">Consulta resultados, exporta CSV e imprime tus reportes.</p>
+      </div>
+      
+    </div>
+
+    <!-- Pestañas: el JS del equipo quita .oculto del panel elegido y mueve .activo a la pestaña -->
+    <nav class="pestanas no-imprimir" aria-label="Tipos de reporte">
+      <a class="pestana activo" href="#cerrar" data-panel="inventario">Inventario actual</a>
+      <a class="pestana" href="#cerrar" data-panel="ventas">Ventas por rango</a>
+      <a class="pestana" href="#cerrar" data-panel="compras">Compras por rango</a>
+      <a class="pestana" href="#cerrar" data-panel="devoluciones">Devoluciones</a>
+    </nav>
+
+      <!-- Panel: Inventario actual (el JS del equipo cambia .oculto al hacer clic en la pestaña) -->
+      <section class="panel-pestana" id="panel-inventario" data-panel="inventario">
+        <form class="barra-filtros no-imprimir" action="#" method="get">
+          <div class="campo campo-buscar"><label class="etiqueta" for="codigo-rep">Código o nombre</label><input class="entrada" type="search" id="codigo-rep" placeholder="Buscar producto o código…"></div>
+          <div class="campo"><label class="etiqueta" for="estado-rep">Estado</label><select class="selector" id="estado-rep"><option>Activos</option><option>Inactivos</option><option>Todos</option></select></div>
+          <button class="boton" type="submit">Aplicar filtros</button>
+        </form>
+        <div class="rejilla-kpis no-imprimir">
+          <div class="indicador indicador-columna indicador-destacado"><span class="indicador-texto">Productos listados</span><span class="indicador-numero"></span></div>
+          <div class="indicador indicador-columna"><span class="indicador-texto">Suma de existencias</span><span class="indicador-numero"></span></div>
+          <div class="indicador indicador-columna"><span class="indicador-texto">Productos agotados</span><span class="indicador-numero"></span></div>
+        </div>
+
+        <!-- Cabecera solo para impresión (A4 / Carta) -->
+        <div class="solo-impresion cabecera-impresion">
+          <p class="logo logo-rojo">KamiKōbō</p>
+          <p class="texto-ayuda">Sistema de gestión comercial</p>
+          <hr class="linea-roja">
+          <h2 class="titulo-impresion">Inventario actual</h2>
+          <p>Estado: activos</p>
+          <p>Código / nombre: todos</p>
+          <p class="texto-ayuda">Generado: —</p>
+        </div>
+
+        <div class="encabezado-pagina no-imprimir">
+          <h2 class="seccion-titulo">Inventario actual</h2>
+          <div class="grupo-acciones">
+            <a class="boton-secundario" href="#cerrar">Exportar CSV</a>
+            <a class="boton" href="#cerrar">Imprimir reporte</a>
+          </div>
+        </div>
+        <p class="texto-ayuda no-imprimir"><span class="logo logo-rojo">KamiKōbō</span> &nbsp; —</p>
+
+        <!-- BACKEND: filas del reporte según los filtros -->
+        <div class="tabla-contenedor">
+          <table class="tabla">
+            <thead><tr><th>Código</th><th>Nombre</th><th class="texto-derecha">Precio compra</th><th class="texto-derecha">Precio venta</th><th class="texto-derecha">Existencia</th><th>Estado</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        
+        <div class="tabla-pie">
+          <span class="firma">Responsable: — · Vo. Bo. ____________________</span>
+          <span>—</span>
+        </div>
+
+        <!-- Firma y número de página: solo impresión -->
+        <div class="solo-impresion">
+          <p class="firma-responsable">Responsable: — · Administrador</p>
+          <hr class="linea-firma">
+          <p class="firma">Firma / Vo. Bo.</p>
+          <p class="pie-impresion"><span>KamiKōbō · Inventario actual</span><span>Página 1 de 1</span></p>
+        </div>
+
+        <div class="nota-formato no-imprimir">
+          CSV: todos los resultados filtrados · UTF-8 con BOM · separador coma · encabezados de columna<br>
+          Fechas AAAA-MM-DD HH:MM · importes con 2 decimales, sin símbolo monetario · Impresión A4 o Carta
+        </div>
+      </section>
+      <!-- Panel: Ventas por rango (el JS del equipo cambia .oculto al hacer clic en la pestaña) -->
+      <section class="panel-pestana oculto" id="panel-ventas" data-panel="ventas">
+        <form class="barra-filtros no-imprimir" action="#" method="get">
+          <div class="campo"><label class="etiqueta" for="desde-v">Desde</label><input class="entrada" type="date" id="desde-v" value=""></div>
+          <div class="campo"><label class="etiqueta" for="hasta-v">Hasta</label><input class="entrada" type="date" id="hasta-v" value=""></div>
+          <div class="campo"><label class="etiqueta" for="usr-v">Usuario / cajero</label><select class="selector" id="usr-v"><option>Todos</option></select></div>
+          <div class="campo"><span class="etiqueta">Periodo</span><div class="grupo-opciones"><a class="opcion activo" href="#cerrar">Diario</a><a class="opcion" href="#cerrar">Semanal</a><a class="opcion" href="#cerrar">Mensual</a></div></div>
+          <button class="boton" type="submit">Aplicar filtros</button>
+        </form>
+        <div class="rejilla-kpis no-imprimir">
+          <div class="indicador indicador-columna indicador-destacado"><span class="indicador-texto">Total facturado</span><span class="indicador-numero"></span></div>
+          <div class="indicador indicador-columna"><span class="indicador-texto">Tickets emitidos</span><span class="indicador-numero"></span></div>
+          <div class="indicador indicador-columna"><span class="indicador-texto">Ticket promedio</span><span class="indicador-numero"></span></div>
+        </div>
+
+        <!-- Cabecera solo para impresión (A4 / Carta) -->
+        <div class="solo-impresion cabecera-impresion">
+          <p class="logo logo-rojo">KamiKōbō</p>
+          <p class="texto-ayuda">Sistema de gestión comercial</p>
+          <hr class="linea-roja">
+          <h2 class="titulo-impresion">Ventas por rango</h2>
+          <p>Periodo: —</p>
+          <p>Cajero: todos los cajeros</p>
+          <p class="texto-ayuda">Generado: —</p>
+        </div>
+
+        <div class="encabezado-pagina no-imprimir">
+          <h2 class="seccion-titulo">Ventas por rango</h2>
+          <div class="grupo-acciones">
+            <a class="boton-secundario" href="#cerrar">Exportar CSV</a>
+            <a class="boton" href="#cerrar">Imprimir reporte</a>
+          </div>
+        </div>
+        <p class="texto-ayuda no-imprimir"><span class="logo logo-rojo">KamiKōbō</span> &nbsp; —</p>
+
+        <!-- BACKEND: filas del reporte según los filtros -->
+        <div class="tabla-contenedor">
+          <table class="tabla">
+            <thead><tr><th>Folio</th><th>Fecha y hora</th><th>Cajero</th><th class="texto-derecha">Subtotal</th><th class="texto-derecha">IVA</th><th class="texto-derecha">Total</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="solo-impresion resumen-impresion"><span>4 tickets emitidos</span><span>Ticket promedio: $1,000.00</span></p>
+        <div class="tabla-pie">
+          <span class="firma">Responsable: — · Vo. Bo. ____________________</span>
+          <span>4 registros · Página 1 de 1</span>
+        </div>
+
+        <!-- Firma y número de página: solo impresión -->
+        <div class="solo-impresion">
+          <p class="firma-responsable">Responsable: — · Administrador</p>
+          <hr class="linea-firma">
+          <p class="firma">Firma / Vo. Bo.</p>
+          <p class="pie-impresion"><span>KamiKōbō · Ventas por rango</span><span>Página 1 de 1</span></p>
+        </div>
+
+        <div class="nota-formato no-imprimir">
+          CSV: todos los resultados filtrados · UTF-8 con BOM · separador coma · encabezados de columna<br>
+          Fechas AAAA-MM-DD HH:MM · importes con 2 decimales, sin símbolo monetario · Impresión A4 o Carta
+        </div>
+      </section>
+      <!-- Panel: Detalle de ventas (el JS del equipo cambia .oculto al hacer clic en la pestaña) -->
+      <!-- Panel: Compras por rango (el JS del equipo cambia .oculto al hacer clic en la pestaña) -->
+      <section class="panel-pestana oculto" id="panel-compras" data-panel="compras">
+        <form class="barra-filtros no-imprimir" action="#" method="get">
+          <div class="campo"><label class="etiqueta" for="desde-c">Desde</label><input class="entrada" type="date" id="desde-c" value=""></div>
+          <div class="campo"><label class="etiqueta" for="hasta-c">Hasta</label><input class="entrada" type="date" id="hasta-c" value=""></div>
+          <div class="campo"><label class="etiqueta" for="usr-c">Proveedor</label><select class="selector" id="usr-c"><option>Todos</option><option>Distribuidora Sakura</option></select></div>
+          <div class="campo"><span class="etiqueta">Periodo</span><div class="grupo-opciones"><a class="opcion activo" href="#cerrar">Diario</a><a class="opcion" href="#cerrar">Semanal</a><a class="opcion" href="#cerrar">Mensual</a></div></div>
+          <button class="boton" type="submit">Aplicar filtros</button>
+        </form>
+        <div class="rejilla-kpis no-imprimir">
+          <div class="indicador indicador-columna indicador-destacado"><span class="indicador-texto">Importe total comprado</span><span class="indicador-numero"></span></div>
+          <div class="indicador indicador-columna"><span class="indicador-texto">Compras confirmadas</span><span class="indicador-numero"></span></div>
+          <div class="indicador indicador-columna"><span class="indicador-texto">Proveedores incluidos</span><span class="indicador-numero"></span></div>
+        </div>
+
+        <!-- Cabecera solo para impresión (A4 / Carta) -->
+        <div class="solo-impresion cabecera-impresion">
+          <p class="logo logo-rojo">KamiKōbō</p>
+          <p class="texto-ayuda">Sistema de gestión comercial</p>
+          <hr class="linea-roja">
+          <h2 class="titulo-impresion">Compras por rango</h2>
+          <p>Periodo: —</p>
+          <p>Proveedor: todos los proveedores</p>
+          <p class="texto-ayuda">Generado: —</p>
+        </div>
+
+        <div class="encabezado-pagina no-imprimir">
+          <h2 class="seccion-titulo">Compras por rango</h2>
+          <div class="grupo-acciones">
+            <a class="boton-secundario" href="#cerrar">Exportar CSV</a>
+            <a class="boton" href="#cerrar">Imprimir reporte</a>
+          </div>
+        </div>
+        <p class="texto-ayuda no-imprimir"><span class="logo logo-rojo">KamiKōbō</span> &nbsp; —</p>
+
+        <!-- BACKEND: filas del reporte según los filtros -->
+        <div class="tabla-contenedor">
+          <table class="tabla">
+            <thead><tr><th>Folio</th><th>Fecha y hora</th><th>Proveedor</th><th class="texto-derecha">Total</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        
+        <div class="tabla-pie">
+          <span class="firma">Responsable: — · Vo. Bo. ____________________</span>
+          <span>4 registros · Página 1 de 1</span>
+        </div>
+
+        <!-- Firma y número de página: solo impresión -->
+        <div class="solo-impresion">
+          <p class="firma-responsable">Responsable: — · Administrador</p>
+          <hr class="linea-firma">
+          <p class="firma">Firma / Vo. Bo.</p>
+          <p class="pie-impresion"><span>KamiKōbō · Compras por rango</span><span>Página 1 de 1</span></p>
+        </div>
+
+        <div class="nota-formato no-imprimir">
+          CSV: todos los resultados filtrados · UTF-8 con BOM · separador coma · encabezados de columna<br>
+          Fechas AAAA-MM-DD HH:MM · importes con 2 decimales, sin símbolo monetario · Impresión A4 o Carta
+        </div>
+      </section>
+      <!-- Panel: Devoluciones (el JS del equipo cambia .oculto al hacer clic en la pestaña) -->
+      <section class="panel-pestana oculto" id="panel-devoluciones" data-panel="devoluciones">
+        <form class="barra-filtros no-imprimir" action="#" method="get">
+          <div class="campo"><label class="etiqueta" for="desde-r">Desde</label><input class="entrada" type="date" id="desde-r" value=""></div>
+          <div class="campo"><label class="etiqueta" for="hasta-r">Hasta</label><input class="entrada" type="date" id="hasta-r" value=""></div>
+          <div class="campo"><label class="etiqueta" for="usr-r">Usuario / cajero</label><select class="selector" id="usr-r"><option>Todos</option></select></div>
+          <div class="campo"><span class="etiqueta">Periodo</span><div class="grupo-opciones"><a class="opcion activo" href="#cerrar">Diario</a><a class="opcion" href="#cerrar">Semanal</a><a class="opcion" href="#cerrar">Mensual</a></div></div>
+          <button class="boton" type="submit">Aplicar filtros</button>
+        </form>
+        <div class="rejilla-kpis no-imprimir">
+          <div class="indicador indicador-columna indicador-destacado"><span class="indicador-texto">Importe devuelto</span><span class="indicador-numero"></span></div>
+          <div class="indicador indicador-columna"><span class="indicador-texto">Devoluciones registradas</span><span class="indicador-numero"></span></div>
+          <div class="indicador indicador-columna"><span class="indicador-texto">Unidades devueltas</span><span class="indicador-numero"></span></div>
+        </div>
+
+        <!-- Cabecera solo para impresión (A4 / Carta) -->
+        <div class="solo-impresion cabecera-impresion">
+          <p class="logo logo-rojo">KamiKōbō</p>
+          <p class="texto-ayuda">Sistema de gestión comercial</p>
+          <hr class="linea-roja">
+          <h2 class="titulo-impresion">Devoluciones</h2>
+          <p>Periodo: —</p>
+          <p>Usuario: todos los usuarios</p>
+          <p class="texto-ayuda">Generado: —</p>
+        </div>
+
+        <div class="encabezado-pagina no-imprimir">
+          <h2 class="seccion-titulo">Devoluciones</h2>
+          <div class="grupo-acciones">
+            <a class="boton-secundario" href="#cerrar">Exportar CSV</a>
+            <a class="boton" href="#cerrar">Imprimir reporte</a>
+          </div>
+        </div>
+        <p class="texto-ayuda no-imprimir"><span class="logo logo-rojo">KamiKōbō</span> &nbsp; —</p>
+
+        <!-- BACKEND: filas del reporte según los filtros -->
+        <div class="tabla-contenedor">
+          <table class="tabla">
+            <thead><tr><th>Fecha</th><th>Folio de venta</th><th>Código</th><th>Nombre</th><th class="texto-derecha">Cantidad devuelta</th><th class="texto-derecha">Importe</th><th>Motivo</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        
+        <div class="tabla-pie">
+          <span class="firma">Responsable: — · Vo. Bo. ____________________</span>
+          <span>1 registro · Página 1 de 1</span>
+        </div>
+
+        <!-- Firma y número de página: solo impresión -->
+        <div class="solo-impresion">
+          <p class="firma-responsable">Responsable: — · Administrador</p>
+          <hr class="linea-firma">
+          <p class="firma">Firma / Vo. Bo.</p>
+          <p class="pie-impresion"><span>KamiKōbō · Devoluciones</span><span>Página 1 de 1</span></p>
+        </div>
+
+        <div class="nota-formato no-imprimir">
+          CSV: todos los resultados filtrados · UTF-8 con BOM · separador coma · encabezados de columna<br>
+          Fechas AAAA-MM-DD HH:MM · importes con 2 decimales, sin símbolo monetario · Impresión A4 o Carta
+        </div>
+      </section>
+      </main>
+
+  <!-- PIE DE PÁGINA (idéntico en todas las páginas) -->
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <p class="logo">KamiKōbō</p>
+      <p>Panel de administración</p>
+      <p>Catálogo · Compras · Ventas · Devoluciones</p>
+      <div class="pie-sesion">
+        <span>Sesión: —</span>
+        <span>Sistema de gestión comercial</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer type="module"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+</body>
+</html>

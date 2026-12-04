@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <title>Historial y consultas · KamiKōbō</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/interacciones.css?v=impresion-tickets-20261204b">
+  <link rel="stylesheet" href="../css/paginas/historial.css?v=impresion-tickets-20261204b">
+</head>
+<!-- Cambiar a data-rol="operador" para probar el rol Operador -->
+<body data-rol="admin">
+
+  <!-- ENCABEZADO (idéntico en todas las páginas; luego puede extraerse a un componente) -->
+  <header class="encabezado encabezado-simple">
+    <div class="contenedor">
+      <a class="boton-menu" href="#menu" aria-label="Abrir menú">☰</a>
+      <a class="logo" href="dashboard.html">KamiKōbō</a>
+      <div class="zona-usuario">
+        <a class="icono-usuario" href="#menu-usuario" aria-label="Menú de usuario"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/></svg></a>
+        <nav class="menu-usuario oculto" id="menu-usuario">
+          <a href="perfil.html">Ver perfil</a>
+          <a class="enlace-peligro" href="login.html">Cerrar sesión</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ LATERAL (se abre con :target; cierra con href="#cerrar") -->
+  <div class="fondo-oscuro oculto" id="menu">
+    <nav class="menu-lateral">
+      <div class="menu-cabecera"><span class="menu-marca">KamiKōbō<small>Navegación</small></span><a class="modal-cerrar" href="#cerrar" aria-label="Cerrar menú">✕</a></div>
+      <p class="menu-seccion">Principal</p>
+      <a class="menu-item" href="dashboard.html"><img src="../assets/icons/inicio.svg" alt="">Inicio</a>
+      <a class="menu-item" href="ventas.html"><img src="../assets/icons/venta.svg" alt="">Punto de venta</a>
+      <a class="menu-item" href="inventario.html"><img src="../assets/icons/inventario.svg" alt="">Inventario</a>
+      <a class="menu-item" href="compras.html" data-rol="admin"><img src="../assets/icons/compras.svg" alt="">Compras</a>
+      <a class="menu-item" href="devoluciones.html"><img src="../assets/icons/devoluciones.svg" alt="">Devoluciones</a>
+      <p class="menu-seccion" data-rol="admin">Administración</p>
+      <a class="menu-item" href="historial.html" data-rol="admin"><img src="../assets/icons/historial.svg" alt="">Historial y Consultas</a>
+      <a class="menu-item" href="reportes.html" data-rol="admin"><img src="../assets/icons/reportes.svg" alt="">Reportes</a>
+      <a class="menu-item" href="cierre-caja.html" data-rol="admin"><img src="../assets/icons/cierre.svg" alt="">Cierre de caja</a>
+      <a class="menu-item" href="usuarios.html" data-rol="admin"><img src="../assets/icons/usuario.svg" alt="">Usuarios y Roles</a>
+      <p class="menu-pie">KamiKōbō · Panel de administración</p>
+    </nav>
+  </div>
+
+  <main class="contenedor contenido">
+    <p class="ruta-navegacion">KamiKōbō / MOVIMIENTOS</p>
+    <div class="encabezado-pagina">
+      <div>
+        <h1 class="titulo-pagina">Historial y consultas</h1>
+        <p class="subtitulo-pagina">Busca operaciones y revisa sus detalles sin modificar los registros.</p>
+      </div>
+      
+    </div>
+
+    <form action="#" method="get">
+      <div class="barra-filtros">
+        <div class="campo campo-buscar"><label class="etiqueta" for="buscar-mov">Buscar por folio, código o nombre · también puedes escanear un ticket</label><input class="entrada" type="search" id="buscar-mov" name="buscar" placeholder="Escanea el ticket o escribe V-000001, CMP-2026-0001…"></div>
+        <div class="campo"><label class="etiqueta" for="tipo-mov">Tipo de operación</label><select class="selector" id="tipo-mov" name="tipo"><option>Todas</option><option>Venta</option><option>Compra</option><option>Devolución</option></select></div>
+        <div class="campo"><label class="etiqueta" for="desde-mov">Desde</label><input class="entrada" type="date" id="desde-mov" name="desde" value=""></div>
+        <div class="campo"><label class="etiqueta" for="hasta-mov">Hasta</label><input class="entrada" type="date" id="hasta-mov" name="hasta" value=""></div>
+      </div>
+      <div class="barra-filtros">
+        <div class="campo campo-usuario"><label class="etiqueta" for="usuario-mov">Usuario</label><select class="selector" id="usuario-mov" name="usuario"><option value="">Todos los usuarios</option></select></div>
+        <button class="boton" type="submit">Aplicar filtros</button>
+        <button class="boton-secundario" type="reset">Limpiar</button>
+      </div>
+    </form>
+
+    <div class="rejilla-con-panel">
+      <section>
+        <h2 class="seccion-titulo">6 movimientos encontrados</h2>
+        <p class="texto-ayuda">Selecciona un folio para consultar el detalle.</p>
+        <!-- BACKEND: lista de movimientos filtrados (data-folio) -->
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead><tr><th>Folio</th><th>Fecha y hora</th><th>Tipo</th><th>Usuario</th><th class="texto-derecha">Total</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+        <div class="tabla-pie">
+          <span>Mostrando 1–6 de 6 movimientos</span>
+          <nav class="paginacion" aria-label="Paginación">
+            <a class="pagina-enlace" href="#cerrar">Anterior</a>
+            <a class="pagina-enlace activo" href="#cerrar">1</a>
+            <a class="pagina-enlace" href="#cerrar">Siguiente</a>
+          </nav>
+        </div>
+      </section>
+
+      <aside class="panel-lateral">
+        <h2 class="panel-titulo" id="detalle-titulo">Detalle del movimiento</h2>
+        <div id="detalle-cuerpo"><p class="texto-ayuda">Selecciona un folio de la lista para consultar su detalle.</p></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA (idéntico en todas las páginas) -->
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <p class="logo">KamiKōbō</p>
+      <p>Panel de administración</p>
+      <p>Catálogo · Compras · Ventas · Devoluciones</p>
+      <div class="pie-sesion">
+        <span>Sesión: —</span>
+        <span>Sistema de gestión comercial</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="ticket ticket-impresion" id="ticket-impresion" aria-hidden="true"></div>
+  <script src="../js/main.js?v=impresion-tickets-20261204b" defer type="module"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+</body>
+</html>

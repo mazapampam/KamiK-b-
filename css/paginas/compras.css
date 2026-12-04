@@ -1,0 +1,33 @@
+/* ===== Compras: barra para agregar productos ===== */
+.barra-agregar { display: flex; gap: 16px; align-items: flex-end; margin-bottom: 8px; }
+.barra-agregar .campo { flex: 1; margin-bottom: 0; }
+
+/* ===== Compras: notas bajo la tabla ===== */
+.nota-compra { margin: 10px 0 14px; }
+
+/* ===== Compras: panel Resumen de compra ===== */
+.linea-resumen { padding: 8px 0; }
+.linea-separada { border-top: 1px solid var(--color-borde); margin-top: 8px; padding-top: 14px; }
+.total-compra { display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 500; margin: 10px 0 16px; }
+.total-compra-importe { color: var(--color-principal); font-size: 22px; }
+.panel-lateral .boton-ancho { margin-top: 8px; }
+
+/* ===== Compras: precio de venta por línea y ventana de cambio de precio ===== */
+.nota-precio-final { display: block; margin-top: 4px; font-size: 11px; }
+.texto-modal { margin: 12px 0; }
+.lista-cambios-precio { list-style: none; margin: 8px 0 12px; padding: 0; }
+.lista-cambios-precio li { padding: 8px 10px; border-bottom: 1px solid var(--color-borde); font-size: 13px; }
+.lista-cambios-precio li:last-child { border-bottom: 0; }
+.lista-cambios-precio .precio-viejo { color: var(--color-texto-suave); text-decoration: line-through; }
+.lista-cambios-precio .precio-nuevo { color: var(--color-principal); font-weight: 500; }
+
+/* Impresión en rollo térmico de 58 mm: 48 mm imprimibles (5 mm de margen a cada lado); el alto depende del contenido. */
+@page { margin: 2mm 5mm; }   /* el ancho del rollo (58 mm) lo toma del papel de la impresora térmica */
+@media print {
+  .ticket { width: 48mm !important; max-width: 48mm; border: 0 !important; box-shadow: none; padding: 0 !important; font-size: 10px; color: #000; }
+  .ticket-logo, .ticket-codigo svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+.selector-proveedor { display: flex; align-items: center; gap: 8px; }
+.selector-proveedor .selector { flex: 1; min-width: 0; }
+.boton-quitar-proveedor { flex: 0 0 32px; width: 32px; height: 36px; border: 1px solid var(--color-borde); border-radius: 6px; color: var(--color-principal); font-size: 22px; line-height: 1; }
+.boton-quitar-proveedor:disabled { opacity: .4; cursor: not-allowed; }

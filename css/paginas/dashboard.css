@@ -1,0 +1,26 @@
+/* ===== Inicio: tarjetas de módulos ===== */
+.rejilla-tarjetas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 24px; }
+.tarjeta-modulo { display: flex; flex-direction: column; gap: 28px; min-height: 160px; }
+.tarjeta-ancha { margin-bottom: 24px; display: flex; flex-direction: column; gap: 14px; }
+
+/* ===== Tarjetas con número, ícono e imagen difuminada ===== */
+.tarjeta-modulo, .tarjeta-ancha { position: relative; overflow: hidden; }
+.tarjeta-numero { font-size: 11px; font-weight: 500; color: var(--color-principal); }
+.tarjeta-icono { width: 22px; height: 22px; }
+.tarjeta-fondo { position: absolute; top: 0; right: 0; width: 28%; height: 100%; object-fit: cover; opacity: 0.35; filter: blur(1px); pointer-events: none; }
+
+.hero-inicio { width: 100%; height: auto; aspect-ratio: 1200 / 260; max-height: 240px; object-fit: cover; border-radius: 10px; margin: 12px 0 20px; display: block; }
+
+.tarjeta-fondo { opacity: 1; filter: none; object-fit: contain; object-position: right bottom; width: 22%; padding: 6px; }
+.tarjeta-ancha .tarjeta-fondo { width: 16%; object-fit: cover; padding: 0; border-radius: 0 8px 8px 0; }
+.tarjeta-ancha .tarjeta-fondo-2 { right: 16%; border-radius: 0; }
+
+/* ===== Inicio: toda la tarjeta es clicable =====
+   El enlace de cada tarjeta se estira sobre el cuadro completo con ::after; así el clic
+   funciona en cualquier parte de la tarjeta y se conserva el <a> (teclado y lectores de pantalla). */
+.tarjeta-modulo .boton-enlace, .tarjeta-ancha .boton-enlace { position: static; }
+.tarjeta-modulo .boton-enlace::after, .tarjeta-ancha .boton-enlace::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.tarjeta-modulo, .tarjeta-ancha { cursor: pointer; transition: box-shadow .15s ease, border-color .15s ease; }
+.tarjeta-modulo:hover, .tarjeta-ancha:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.14); border-color: var(--color-principal); }
+.tarjeta-modulo:focus-within, .tarjeta-ancha:focus-within { outline: 2px solid var(--color-principal); outline-offset: 2px; }
+.tarjeta-modulo .boton-enlace:focus-visible, .tarjeta-ancha .boton-enlace:focus-visible { outline: none; }

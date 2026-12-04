@@ -1,0 +1,17 @@
+/* ===== Historial: filtros ===== */
+.barra-filtros .campo-buscar { flex: 2.5; }
+.barra-filtros .campo-usuario { flex: 0 0 280px; }
+
+/* ===== Historial: panel de detalle (paleta rojo/rosa) ===== */
+.detalle-fecha { margin: 8px 0; }
+.linea-detalle { padding: 6px 0; }
+.panel-lateral .boton-ancho { margin: 14px 0 10px; }
+.panel-lateral .menu-separador { margin: 14px 0; }
+
+/* Impresión en rollo térmico de 58 mm: mismos márgenes que Compras (5 mm a cada lado y 2 mm arriba/abajo).
+   El ancho del rollo (58 mm) lo toma del papel de la impresora térmica. */
+@page { margin: 2mm 5mm; }
+@media print {
+  .ticket { width: 48mm !important; max-width: 48mm; border: 0 !important; box-shadow: none; padding: 0 !important; font-size: 10px; color: #000; }
+  .ticket-logo, .ticket-codigo svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
